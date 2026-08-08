@@ -15,6 +15,7 @@ function App() {
       {
         id: crypto.randomUUID(),
         text: trimmedTask,
+        completed: false,
       },
     ])
 
