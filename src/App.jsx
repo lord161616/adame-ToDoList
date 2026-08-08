@@ -28,6 +28,16 @@ function App() {
     )
   }
 
+  const toggleTask = (id) => {
+    setTasks((currentTasks) =>
+      currentTasks.map((currentTask) =>
+        currentTask.id === id
+          ? { ...currentTask, completed: !currentTask.completed }
+          : currentTask
+      )
+    )
+  }
+
   const handleSubmit = (event) => {
     event.preventDefault()
     addTask()
@@ -52,8 +62,18 @@ function App() {
 
         <ul className="task-list">
           {tasks.map((currentTask) => (
-            <li key={currentTask.id} className="task-item">
-              <span>{currentTask.text}</span>
+            <li
+              key={currentTask.id}
+              className={`task-item ${
+                currentTask.completed ? 'completed' : ''
+              }`}
+            >
+              <span
+                onClick={() => toggleTask(currentTask.id)}
+                className="task-text"
+              >
+                {currentTask.text}
+              </span>
 
               <button
                 type="button"

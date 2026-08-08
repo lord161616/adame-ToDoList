@@ -74,3 +74,12 @@
   text-align: center;
   color: #6b7280;
 }
+
+.task-text {
+  cursor: pointer;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #6b7280;
+}
