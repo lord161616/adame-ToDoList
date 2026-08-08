@@ -47,6 +47,13 @@
   color: white;
 }
 
+.todo-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+}
+
 .task-list {
   list-style: none;
   padding: 0;
@@ -70,9 +77,10 @@
   color: white;
 }
 
-.empty-message {
-  text-align: center;
-  color: #6b7280;
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .task-text {
@@ -81,5 +89,33 @@
 
 .task-item.completed .task-text {
   text-decoration: line-through;
+  color: #6b7280;
+}
+
+.priority {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.priority-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.priority-normal {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.empty-message {
+  text-align: center;
   color: #6b7280;
 }

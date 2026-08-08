@@ -3,6 +3,7 @@ import './App.css'
 
 function App() {
   const [task, setTask] = useState('')
+  const [priority, setPriority] = useState('normal')
   const [tasks, setTasks] = useState([])
 
   const addTask = () => {
@@ -16,10 +17,12 @@ function App() {
         id: crypto.randomUUID(),
         text: trimmedTask,
         completed: false,
+        priority,
       },
     ])
 
     setTask('')
+    setPriority('normal')
   }
 
   const deleteTask = (id) => {
@@ -57,6 +60,16 @@ function App() {
             aria-label="Task"
           />
 
+          <select
+            value={priority}
+            onChange={(event) => setPriority(event.target.value)}
+            aria-label="Task priority"
+          >
+            <option value="low">Low</option>
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+          </select>
+
           <button type="submit">Add Task</button>
         </form>
 
@@ -68,12 +81,20 @@ function App() {
                 currentTask.completed ? 'completed' : ''
               }`}
             >
-              <span
-                onClick={() => toggleTask(currentTask.id)}
-                className="task-text"
-              >
-                {currentTask.text}
-              </span>
+              <div className="task-content">
+                <span
+                  onClick={() => toggleTask(currentTask.id)}
+                  className="task-text"
+                >
+                  {currentTask.text}
+                </span>
+
+                <span
+                  className={`priority priority-${currentTask.priority}`}
+                >
+                  {currentTask.priority}
+                </span>
+              </div>
 
               <button
                 type="button"
